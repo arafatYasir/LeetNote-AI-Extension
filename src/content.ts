@@ -1,6 +1,6 @@
 import type { ProblemData, ProblemResult } from "./types"
 
-const TITLE_SELECTOR = 'div[role="heading"] > a';
+const TITLE_SELECTOR = 'h1[data-e2e-locator="question-title"] > a';
 const STATEMENT_SELECTOR = 'div[data-track-load="description_content"]';
 
 function waitForElement(selector: string, timeoutMs = 5000): Promise<Element | null> {
