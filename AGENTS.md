@@ -11,7 +11,7 @@ Chrome Manifest V3 extension (vanilla TypeScript + Vite, no framework) that read
 ## Architecture
 
 - `src/main.ts` — popup controller/entrypoint. All element lookups go through `getElement()`, which throws if an id is missing: any DOM change in `index.html` must keep ids in sync (and vice versa). Loads `src/style.css`.
-- `src/content.ts` — content script injected only on `https://leetcode.com/problems/*`. Scrapes title (`div[role="heading"] > a`) and statement (`div[data-track-load="description_content"]`), waits up to 5s for them, and answers `{ type: "GET_PROBLEM" }` runtime messages with `ProblemResult`.
+- `src/content.ts` — content script injected only on `https://leetcode.com/problems/*`. Scrapes title (`h1[data-e2e-locator="question-title"] > a`) and statement (`div[data-track-load="description_content"]`), waits up to 5s for them by default, and answers `{ type: "GET_PROBLEM" }` runtime messages with `ProblemResult`.
 - `src/problem.ts` — popup → tab messaging (`chrome.tabs.sendMessage`).
 - `src/editorCode.ts` — injects `readMonacoCode` into the page's `MAIN` world via `chrome.scripting.executeScript` to read `window.monaco`. The injected function is serialized: it must remain self-contained (no imports or outer-scope references). It selects the first Monaco model whose language is not `plaintext`.
 - `src/gemini.ts` — direct `fetch` to `https://generativelanguage.googleapis.com/...` using the stored key in the `x-goog-api-key` header; model is hardcoded as `gemini-3.5-flash-lite`. 30s `AbortController` timeout.
